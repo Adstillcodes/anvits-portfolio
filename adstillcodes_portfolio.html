@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adstillcodes | Full-Stack Web Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505; 
+            color: #e5e5e5;
+        }
+
+        .font-mono {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Custom glow effect for interactive elements */
+        .glow-hover:hover {
+            box-shadow: 0 0 15px 2px rgba(6, 182, 212, 0.4);
+            border-color: rgba(6, 182, 212, 0.8);
+        }
+
+        /* Subtle grid background for the tech vibe */
+        .bg-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-grid antialiased selection:bg-cyan-500 selection:text-white flex flex-col min-h-screen relative">
+
+    <header class="fixed top-0 w-full z-50 bg-[#050505]/90 backdrop-blur-md border-b border-gray-800 transition-all duration-300 shadow-lg shadow-cyan-900/5">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold font-mono tracking-tighter text-white group">
+                <span class="text-cyan-400">&lt;</span>Adstillcodes<span class="text-cyan-400">/&gt;</span>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm font-medium">About</a>
+                <a href="#skills" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm font-medium">Skills</a>
+                <a href="#projects" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm font-medium">Projects</a>
+                <a href="#contact" class="px-5 py-2 rounded-full border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-white transition-all text-sm font-medium">Get in Touch</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gray-300 focus:outline-none hover:text-cyan-400 transition-colors" id="mobile-menu-btn">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Nav -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0a0a0a] border-b border-gray-800 absolute w-full left-0 top-[73px] shadow-xl">
+            <div class="flex flex-col px-6 py-4 space-y-4">
+                <a href="#about" class="text-gray-300 hover:text-cyan-400 transition-colors font-medium">About</a>
+                <a href="#skills" class="text-gray-300 hover:text-cyan-400 transition-colors font-medium">Skills</a>
+                <a href="#projects" class="text-gray-300 hover:text-cyan-400 transition-colors font-medium">Projects</a>
+                <a href="#contact" class="text-cyan-400 font-bold">Get in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-24">
+        <section id="hero" class="min-h-[85vh] flex items-center justify-center relative overflow-hidden px-6">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-900/20 rounded-full blur-[120px] pointer-events-none"></div>
+            
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <p class="text-cyan-400 font-mono mb-4 tracking-wide text-lg">Hi, my name is</p>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight leading-tight">
+                    Anvit Deshpande. <br>
+                    <span class="text-gray-400">Full Stack Web Developer.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    I specialize in building robust web applications, scalable APIs, and seamless system integrations to deliver exceptional digital experiences.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#projects" class="px-8 py-3 rounded-md bg-cyan-500 text-gray-900 font-semibold hover:bg-cyan-400 transition-all w-full sm:w-auto shadow-[0_0_15px_rgba(6,182,212,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)]">
+                        View My Work
+                    </a>
+                    <a href="https://github.com/Adstillcodes" target="_blank" class="px-8 py-3 rounded-md border border-gray-600 text-gray-300 font-medium hover:border-white hover:text-white transition-colors w-full sm:w-auto flex items-center justify-center gap-2">
+                        <i class="fab fa-github text-xl"></i> GitHub Profile
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-24 bg-[#0a0a0a] border-y border-gray-900 relative">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row gap-16 items-start">
+                    
+                    <div class="w-full md:w-1/2">
+                        <div class="flex items-center gap-4 mb-8">
+                            <h2 class="text-3xl font-bold text-white">About Me</h2>
+                            <div class="h-px bg-gray-800 flex-grow"></div>
+                        </div>
+                        <p class="text-gray-400 leading-relaxed mb-6 text-lg">
+                            I am a passionate Full-Stack Developer who loves bridging the gap between complex backend logic and engaging, intuitive user interfaces. My journey in tech is driven by a deep curiosity for how things work and a desire to build solutions that matter.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed text-lg">
+                            Whether it's architecting robust backend databases, creating custom RESTful APIs, or designing responsive frontend interfaces, I focus on writing clean, efficient, and scalable code.
+                        </p>
+                    </div>
+
+                    <div class="w-full md:w-1/2" id="skills">
+                        <div class="flex items-center gap-4 mb-8">
+                            <h2 class="text-3xl font-bold text-white">Technologies</h2>
+                            <div class="h-px bg-gray-800 flex-grow"></div>
+                        </div>
+                        <p class="text-gray-400 mb-6">Here are the main technologies I work with to bring ideas to life:</p>
+                        
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-sm font-mono text-cyan-300 flex items-center gap-2 hover:border-cyan-500 transition-colors">
+                                <i class="fab fa-react"></i> React
+                            </span>
+                            <span class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-sm font-mono text-blue-400 flex items-center gap-2 hover:border-blue-500 transition-colors">
+                                <i class="fab fa-js-square"></i> TypeScript
+                            </span>
+                            <span class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-sm font-mono text-green-400 flex items-center gap-2 hover:border-green-500 transition-colors">
+                                <i class="fab fa-node-js"></i> Node.js
+                            </span>
+                            <span class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-sm font-mono text-indigo-400 flex items-center gap-2 hover:border-indigo-500 transition-colors">
+                                <i class="fab fa-php"></i> PHP
+                            </span>
+                            <span class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-sm font-mono text-blue-300 flex items-center gap-2 hover:border-blue-400 transition-colors">
+                                <i class="fas fa-database"></i> MySQL
+                            </span>
+                            <span class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-sm font-mono text-green-500 flex items-center gap-2 hover:border-green-600 transition-colors">
+                                <i class="fas fa-leaf"></i> MongoDB
+                            </span>
+                            <span class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-sm font-mono text-orange-500 flex items-center gap-2 hover:border-orange-600 transition-colors">
+                                <i class="fab fa-html5"></i> HTML
+                            </span>
+                            <span class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-sm font-mono text-blue-500 flex items-center gap-2 hover:border-blue-600 transition-colors">
+                                <i class="fab fa-css3-alt"></i> CSS
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-24 px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-4 mb-12">
+                    <h2 class="text-3xl font-bold text-white">Featured Projects</h2>
+                    <div class="h-px bg-gray-800 flex-grow max-w-xs"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Project 1: 1822YYC -->
+                    <div class="bg-[#111] rounded-xl overflow-hidden border border-gray-800 glow-hover transition-all duration-300 group hover:-translate-y-1 flex flex-col">
+                        <div class="h-48 bg-gray-900 flex items-center justify-center p-6 border-b border-gray-800 relative overflow-hidden group-hover:bg-gray-800/80 transition-colors">
+                            <div class="text-orange-500/10 absolute -right-4 -bottom-4">
+                                <i class="fas fa-building text-9xl group-hover:scale-110 transition-transform duration-500"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold text-white z-10 text-center w-full drop-shadow-md">1822YYC</h3>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-3 group-hover:text-cyan-400 transition-colors">www.1822yyc.ca</h4>
+                            <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed">
+                                A dynamic and engaging web presence tailored for local business operations in YYC. Developed to ensure rapid load times, responsive layouts, and an excellent user experience across all devices.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-mono text-cyan-300 bg-cyan-900/30 px-2 py-1 rounded">Frontend</span>
+                                <span class="text-xs font-mono text-blue-300 bg-blue-900/30 px-2 py-1 rounded">UI/UX</span>
+                                <span class="text-xs font-mono text-teal-300 bg-teal-900/30 px-2 py-1 rounded">Responsive</span>
+                            </div>
+                            <div class="flex gap-4 mt-auto">
+                                <a href="https://www.1822yyc.ca/" target="_blank" class="text-gray-300 hover:text-cyan-400 transition-colors flex items-center gap-2 text-sm font-medium">
+                                    <i class="fas fa-external-link-alt"></i> Live Site
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: The Tech Festival -->
+                    <div class="bg-[#111] rounded-xl overflow-hidden border border-gray-800 glow-hover transition-all duration-300 group hover:-translate-y-1 flex flex-col">
+                        <div class="h-48 bg-gray-900 flex items-center justify-center p-6 border-b border-gray-800 relative overflow-hidden group-hover:bg-gray-800/80 transition-colors">
+                            <div class="text-cyan-500/10 absolute -right-4 -bottom-4">
+                                <i class="fas fa-laptop-code text-9xl group-hover:scale-110 transition-transform duration-500"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold text-white z-10 text-center w-full drop-shadow-md">TechFest Canada</h3>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-3 group-hover:text-cyan-400 transition-colors">thetechfestival.com</h4>
+                            <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed">
+                                A comprehensive web platform for a major tech festival. Engineered for high traffic, featuring highly consistent UI and ensuring a modern, accessible experience for all attendees.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-mono text-blue-300 bg-blue-900/30 px-2 py-1 rounded">Full-Stack</span>
+                                <span class="text-xs font-mono text-purple-300 bg-purple-900/30 px-2 py-1 rounded">Event Platform</span>
+                            </div>
+                            <div class="flex gap-4 mt-auto">
+                                <a href="https://thetechfestival.com" target="_blank" class="text-gray-300 hover:text-cyan-400 transition-colors flex items-center gap-2 text-sm font-medium">
+                                    <i class="fas fa-external-link-alt"></i> Live Site
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: A&B Supermarket -->
+                    <div class="bg-[#111] rounded-xl overflow-hidden border border-gray-800 glow-hover transition-all duration-300 group hover:-translate-y-1 flex flex-col">
+                        <div class="h-48 bg-gray-900 flex items-center justify-center p-6 border-b border-gray-800 relative overflow-hidden group-hover:bg-gray-800/80 transition-colors">
+                            <div class="text-green-500/10 absolute -right-4 -bottom-4">
+                                <i class="fas fa-shopping-cart text-9xl group-hover:scale-110 transition-transform duration-500"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold text-white z-10 text-center w-full drop-shadow-md">A&B Supermarket</h3>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-3 group-hover:text-cyan-400 transition-colors">a-bs-supermarket.vercel.app</h4>
+                            <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed">
+                                A modern full-stack web application tailored for retail management and e-commerce. Seamlessly deployed on Vercel for maximum uptime, offering an intuitive shopping experience.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-mono text-yellow-300 bg-yellow-900/30 px-2 py-1 rounded">E-Commerce</span>
+                                <span class="text-xs font-mono text-gray-300 bg-gray-800 px-2 py-1 rounded">Vercel</span>
+                                <span class="text-xs font-mono text-green-300 bg-green-900/30 px-2 py-1 rounded">Full-Stack</span>
+                            </div>
+                            <div class="flex gap-4 mt-auto">
+                                <a href="https://a-bs-supermarket.vercel.app/" target="_blank" class="text-gray-300 hover:text-cyan-400 transition-colors flex items-center gap-2 text-sm font-medium">
+                                    <i class="fas fa-external-link-alt"></i> Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Nuvizion Consulting -->
+                    <div class="bg-[#111] rounded-xl overflow-hidden border border-gray-800 glow-hover transition-all duration-300 group hover:-translate-y-1 flex flex-col">
+                        <div class="h-48 bg-gray-900 flex items-center justify-center p-6 border-b border-gray-800 relative overflow-hidden group-hover:bg-gray-800/80 transition-colors">
+                            <div class="text-purple-500/10 absolute -right-4 -bottom-4">
+                                <i class="fas fa-chart-line text-9xl group-hover:scale-110 transition-transform duration-500"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold text-white z-10 text-center w-full drop-shadow-md">Nuvizion Consulting</h3>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h4 class="text-xl font-semibold text-white mb-3 group-hover:text-cyan-400 transition-colors">nuvizionconsulting.vercel.app</h4>
+                            <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed">
+                                A sleek, modern corporate website developed for a professional consulting firm. Focused on responsive design, high performance, and providing a compelling user experience to prospective clients.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-mono text-blue-300 bg-blue-900/30 px-2 py-1 rounded">Corporate</span>
+                                <span class="text-xs font-mono text-teal-300 bg-teal-900/30 px-2 py-1 rounded">UI/UX</span>
+                                <span class="text-xs font-mono text-gray-300 bg-gray-800 px-2 py-1 rounded">Vercel</span>
+                            </div>
+                            <div class="flex gap-4 mt-auto">
+                                <a href="https://nuvizionconsulting.vercel.app/" target="_blank" class="text-gray-300 hover:text-cyan-400 transition-colors flex items-center gap-2 text-sm font-medium">
+                                    <i class="fas fa-external-link-alt"></i> Live Site
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-24 bg-[#0a0a0a] border-t border-gray-900">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <p class="text-cyan-400 font-mono mb-4 text-sm tracking-widest uppercase">What's Next?</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Get In Touch</h2>
+                <p class="text-gray-400 mb-16 max-w-xl mx-auto leading-relaxed text-lg">
+                    I am currently looking for new freelance opportunities and exciting projects. Whether you have a question, a project proposal, or just want to say hi, my inbox is always open.
+                </p>
+
+                <!-- Interactive Contact Blocks -->
+                <div class="flex flex-col md:flex-row gap-8 justify-center items-center max-w-3xl mx-auto">
+                    
+                    <!-- Email Block -->
+                    <a href="mailto:desh.anvit@gmail.com" class="group relative w-full md:w-1/2 bg-[#111] border border-gray-800 rounded-2xl p-8 hover:border-cyan-500 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_-10px_rgba(6,182,212,0.3)] flex flex-col items-center justify-center gap-4">
+                        <div class="w-16 h-16 bg-cyan-900/30 rounded-full flex items-center justify-center text-cyan-400 group-hover:scale-110 group-hover:bg-cyan-500 group-hover:text-white transition-all duration-300">
+                            <i class="fas fa-envelope text-2xl"></i>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-gray-400 text-sm uppercase tracking-wider mb-2 font-semibold">Email Me</h3>
+                            <p class="text-white font-mono text-lg md:text-xl font-bold group-hover:text-cyan-300 transition-colors">desh.anvit@gmail.com</p>
+                        </div>
+                    </a>
+
+                    <!-- Phone Block -->
+                    <a href="tel:+918826008984" class="group relative w-full md:w-1/2 bg-[#111] border border-gray-800 rounded-2xl p-8 hover:border-cyan-500 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_-10px_rgba(6,182,212,0.3)] flex flex-col items-center justify-center gap-4">
+                        <div class="w-16 h-16 bg-cyan-900/30 rounded-full flex items-center justify-center text-cyan-400 group-hover:scale-110 group-hover:bg-cyan-500 group-hover:text-white transition-all duration-300">
+                            <i class="fas fa-phone-alt text-2xl"></i>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-gray-400 text-sm uppercase tracking-wider mb-2 font-semibold">Call Me</h3>
+                            <p class="text-white font-mono text-lg md:text-xl font-bold group-hover:text-cyan-300 transition-colors">+91 8826008984</p>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#050505] py-8 text-center border-t border-gray-900">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col items-center">
+            <div class="flex space-x-6 mb-6">
+                <a href="https://github.com/Adstillcodes" target="_blank" class="text-gray-400 hover:text-white transition-colors text-2xl group" aria-label="GitHub">
+                    <i class="fab fa-github group-hover:scale-110 transition-transform"></i>
+                </a>
+                <a href="mailto:desh.anvit@gmail.com" class="text-gray-400 hover:text-cyan-400 transition-colors text-2xl group" aria-label="Email">
+                    <i class="fas fa-envelope group-hover:scale-110 transition-transform"></i>
+                </a>
+                <a href="tel:+918826008984" class="text-gray-400 hover:text-green-400 transition-colors text-2xl group" aria-label="Phone">
+                    <i class="fas fa-phone group-hover:scale-110 transition-transform"></i>
+                </a>
+            </div>
+            <p class="text-gray-600 text-sm font-mono">
+                Designed & Built by <span class="text-gray-400 font-bold">Adstillcodes</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        // Toggle mobile menu
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
