@@ -19,7 +19,6 @@ const phonePlans = (p) => [
 ];
 
 const callsLead = 'I set up AI receptionists for small businesses. They answer the calls your team can’t: at night, at weekends, and when the line is already busy.';
-const wageNote = (place) => `Receptionist cost is full-time pay in job ads I checked in December 2026, for ${place}.`;
 const agree = 'Before launch we agree in writing what is kept from each call, where it’s stored, and when it’s deleted. That includes the phone and AI services behind it. It’s never sold.';
 
 const us = {
@@ -55,7 +54,7 @@ export const regions = {
       tally: 'nobody replies.',
       days: 'Nights, Sundays and festivals',
       many: 'Several customers at once',
-      wage: '₹10,000 to ₹30,000', wageNote: wageNote('India'),
+      wage: '₹10,000 to ₹30,000',
       route: 'Keep your number. Catch the customers you miss.',
       step1: 'A customer messages', step1b: 'Or calls, on the number they’ve always used.',
       step2b: 'You’re closed, or busy with someone else.',
@@ -68,25 +67,25 @@ export const regions = {
   AU: {
     label: 'Australia', title: 'Australia', demo: 'vet', lang: 'en-AU', from: 'A$349',
     plans: phonePlans({ starter: 'A$349', growth: 'A$649', starterSetup: 'A$699', growthSetup: 'A$1,099', minute: 'A$0.50' }),
-    words: { lead: callsLead, days: 'Nights, Sundays and public holidays', wage: 'About A$5,600', wageNote: wageNote('Australia'), data: agree },
+    words: { lead: callsLead, days: 'Nights, Sundays and public holidays', wage: 'About A$5,600', data: agree },
   },
   GB: {
     label: 'UK', title: 'the UK', demo: 'dental', lang: 'en-GB', from: '£199',
     plans: phonePlans({ starter: '£199', growth: '£349', starterSetup: '£399', growthSetup: '£649', minute: '£0.28' }),
-    words: { lead: callsLead, days: 'Nights, Sundays and bank holidays', wage: '£2,080 to £2,580', wageNote: wageNote('the UK'), data: `${agree} We both sign a data processing agreement, which UK GDPR asks for.` },
+    words: { lead: callsLead, days: 'Nights, Sundays and bank holidays', wage: '£2,080 to £2,580', data: `${agree} We both sign a data processing agreement, which UK GDPR asks for.` },
   },
   EU: {
     label: 'Europe', title: 'Europe', demo: 'dental', lang: 'en-GB', from: '€239', clock24: true,
     plans: phonePlans({ starter: '€239', growth: '€419', starterSetup: '€479', growthSetup: '€769', minute: '€0.33' }),
-    words: { lead: callsLead, days: 'Nights, Sundays and public holidays', wage: 'A full-time salary', wageNote: '', speaks: 'English for now. If your callers mostly speak another language, message me before you decide.', data: `${agree} We both sign a data processing agreement, which GDPR asks for.` },
+    words: { lead: callsLead, days: 'Nights, Sundays and public holidays', wage: 'A full-time salary', speaks: 'English for now. If your callers mostly speak another language, message me before you decide.', data: `${agree} We both sign a data processing agreement, which GDPR asks for.` },
   },
   US: {
     label: 'US', title: 'the US', demo: 'plumbing', ...us,
-    words: { lead: callsLead, days: 'Nights, Sundays and holidays', wage: '$4,330 to $5,200', wageNote: wageNote('the US'), data: agree, notfor: 'Medical and dental practices in the US, for now. They need extra privacy agreements that I don’t have in place yet.' },
+    words: { lead: callsLead, days: 'Nights, Sundays and holidays', wage: '$4,330 to $5,200', data: agree, notfor: 'Medical and dental practices in the US, for now. They need extra privacy agreements that I don’t have in place yet.' },
   },
   XX: {
     label: 'Elsewhere', title: 'US dollars', demo: 'vet', ...us, lang: 'en',
-    words: { lead: callsLead, days: 'Nights, Sundays and public holidays', wage: '$4,330 to $5,200', wageNote: wageNote('the US'), data: agree },
+    words: { lead: callsLead, days: 'Nights, Sundays and public holidays', wage: '$4,330 to $5,200', data: agree },
   },
 };
 
