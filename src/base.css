@@ -60,6 +60,14 @@ section[id],article[id]{scroll-margin-top:4.5rem}
 .end{padding-block:var(--gap)}
 .end p{font-size:1.1875rem;max-width:36rem;margin:1.1rem 0 1.9rem;color:#D5DFF0}
 
+/* a project shown in a browser window */
+.bar{display:flex;align-items:center;gap:.4rem;background:#DDE7F3;padding:.65rem .8rem}
+.bar i{width:.6rem;height:.6rem;border-radius:50%;background:#A9BAD2}
+.bar em{font-style:normal;font-size:.85rem;color:var(--soft);margin-left:.6rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot{display:block;border-radius:.6rem;overflow:hidden;text-decoration:none;box-shadow:0 0 0 1px var(--rule);transition:box-shadow var(--smooth)}
+.shot img{width:100%;height:auto;transition:transform var(--slow)}
+@media(hover:hover){.shot:hover{box-shadow:0 0 0 3px var(--lamp)}.shot:hover img{transform:scale(1.025)}}
+
 /* menu for phones and small tablets */
 .menu{display:none;margin-right:-.5rem}
 .menu summary{list-style:none;width:2.75rem;height:2.75rem;padding:0;display:grid;place-content:center;gap:.42rem;cursor:pointer;border-radius:.5rem}
@@ -72,7 +80,7 @@ section[id],article[id]{scroll-margin-top:4.5rem}
 .nav .menu nav a{display:block;padding:.95rem 0;font-size:1.1875rem;font-weight:600;border-top:1px solid #8AA0C44d}
 .nav-night .menu nav{background:var(--night)}.nav-day .menu nav{background:var(--day)}
 .mark{padding:.6rem 0}
-@media(max-width:52rem){
+@media(max-width:58rem){
   .nav .wrap>nav{display:none}.nav .btn{margin-left:auto}.menu{display:block}.nav .wrap{gap:.75rem}.nav .wide{display:none}
 }
 @media(max-width:40rem){.wrap,.nav .wrap{width:calc(100% - 2.25rem)}}
