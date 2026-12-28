@@ -8,7 +8,7 @@ document.querySelectorAll('[data-scene]').forEach((s) => watch.observe(s));
 
 // Opening scene: a sketch snaps together, then wipes to a real project.
 const stage = document.querySelector('#stage'), img = document.querySelector('#stageImg'), url = document.querySelector('#stageUrl');
-const shots = [['techfest', 'thetechfestival.com'], ['atlaslink', 'atlaslink.vercel.app'], ['abs', 'a-bs-supermarket.vercel.app']];
+const shots = [['techfest', 'thetechfestival.com'], ['atlaslink', 'atlaslink.vercel.app'], ['abs-sample', 'abs-supermarket-sample.vercel.app']];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const saveData = navigator.connection?.saveData;
 let onScreen = true;
