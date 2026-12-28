@@ -1,4 +1,4 @@
-import { regions, contact } from './data/pricing.js';
+import { regions, europe, contact } from './data/pricing.js';
 import { demos } from './data/demos.js';
 import './menu.js';
 
@@ -9,7 +9,8 @@ const wa = (text) => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponen
 document.querySelectorAll('[data-wa]').forEach((a) => { a.href = wa(a.dataset.wa); });
 
 /* ── the week ── */
-const hour = (h) => (h === 24 || h === 0 ? 'midnight' : h === 12 ? 'noon' : h > 12 ? `${h - 12}pm` : `${h}am`);
+let clock24 = false, words = {};
+const hour = (h) => (clock24 ? `${String(h).padStart(2, '0')}:00` : h === 24 || h === 0 ? 'midnight' : h === 12 ? 'noon' : h > 12 ? `${h - 12}pm` : `${h}am`);
 const week = $('.week'), box = $('#windows'), open = $('#open'), close = $('#close'), power = $('#power');
 for (let h = 5; h <= 12; h++) open.add(new Option(hour(h), h, h === 8, h === 8));
 for (let h = 13; h <= 23; h++) close.add(new Option(hour(h), h, h === 19, h === 19));
@@ -46,7 +47,7 @@ function drawWeek() {
   $('#closeWord').textContent = hour(c);
   week.classList.toggle('on', power.checked);
   count(power.checked ? 168 : 168 - staffed);
-  $('#tallyText').textContent = power.checked ? 'of 168 hours answered. Every window lit.' : 'of the 168 hours in your week, nobody picks up.';
+  $('#tallyText').textContent = power.checked ? 'of 168 hours answered. Every window lit.' : `of the 168 hours in your week, ${words.tally || 'nobody picks up.'}`;
 }
 $('.week-set').addEventListener('change', drawWeek);
 $('.week-set').addEventListener('submit', (e) => e.preventDefault());
@@ -62,7 +63,7 @@ let cur = null, playing = false, t = 0, last = 0, raf = 0, lineAt = -1;
 const tabs = Object.entries(demos).map(([id, d]) => {
   const b = document.createElement('button');
   b.setAttribute('role', 'tab'); b.id = `tab-${id}`; b.dataset.id = id; b.setAttribute('aria-controls', 'panel');
-  b.innerHTML = `<b>${d.tab}</b><span>${d.sub}</span>`;
+  b.innerHTML = `<b>${d.tab}</b><span></span>`;
   b.onclick = () => { touched = true; load(id); };
   return $('#tabs').appendChild(b);
 });
@@ -147,34 +148,57 @@ seek.addEventListener('input', () => {
 audio.addEventListener('ended', () => { t = cur.d; paint(); stop(); });
 
 /* ── prices by country ── */
-const named = { US: 'the United States', GB: 'the United Kingdom', IN: 'India', AU: 'Australia', XX: 'US dollars' };
+// The wording in the HTML is the fallback; a region's own words replace it.
+const slots = [...document.querySelectorAll('[data-w]')].map((el) => [el, el.dataset.w, el.textContent]);
+const to24 = (s) => s.replace(/(\d+):(\d+)(am|pm)/, (_, h, m, x) => `${String((h % 12) + (x === 'pm' ? 12 : 0)).padStart(2, '0')}:${m}`);
+function setWords(r, country) {
+  words = r.words;
+  document.documentElement.lang = r.lang;
+  slots.forEach(([el, key, fallback]) => {
+    const t = words[key] ?? fallback;
+    el.textContent = t;
+    (el.closest('details') || el).hidden = !t;
+  });
+  // 24-hour times for Europe, except Ireland and Malta where 7pm is normal.
+  clock24 = !!r.clock24 && !['IE', 'MT'].includes(country);
+  [open, close].forEach((s) => [...s.options].forEach((o) => { o.textContent = hour(+o.value); }));
+  [...document.querySelectorAll('#hours span')].forEach((s, i) => { s.textContent = clock24 ? hour(i * 6) : ['Midnight', '6am', 'Noon', '6pm'][i]; });
+  tabs.forEach((b) => { const s = demos[b.dataset.id].sub; b.lastElementChild.textContent = clock24 ? to24(s) : s; });
+  drawWeek();
+}
+function placeName(country) {
+  try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(country).replace(/^(United|Netherlands|Philippines|Bahamas|Maldives|Czech Republic)/, 'the $1'); } catch { return ''; }
+}
+function regionNote(code, why, country) {
+  if (why === 'choice') return 'You can switch region at any time.';
+  const place = country && placeName(country);
+  if (code === 'XX') return place ? `It looks like you’re in ${place}, where I price in US dollars.` : 'If your country isn’t listed, these are the prices for you.';
+  return `It looks like you’re in ${place || regions[code].title}. Not right? Pick another region.`;
+}
 function roll(text) {
   const w = document.createElement('span'); w.className = 'roll'; w.setAttribute('aria-hidden', 'true');
-  let k = 0;
   for (const ch of text) {
     const i = document.createElement('i');
     if (/\d/.test(ch)) {
       i.className = 'dg'; i.innerHTML = '0123456789'.replace(/./g, '<u>$&</u>');
-      i.style.setProperty('--n', calm ? ch : 0); i.style.transitionDelay = `${k++ * 45}ms`; i.dataset.n = ch;
+      i.style.setProperty('--n', ch); i.dataset.n = ch;
     } else i.textContent = ch;
     w.append(i);
   }
   return w;
 }
-const spin = (root) => requestAnimationFrame(() => requestAnimationFrame(() => root.querySelectorAll('.dg').forEach((i) => i.style.setProperty('--n', i.dataset.n))));
+// The real price is always in place; rolling up to it is only decoration.
+const spin = (root) => { if (!calm) root.querySelectorAll('.dg').forEach((i, k) => i.animate?.([{ transform: 'translateY(0)' }, { transform: `translateY(-${i.dataset.n}em)` }], { duration: 620, delay: (k % 5) * 45, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'backwards' })); };
 let region = null;
-function setRegion(code, why) {
-  if (code === region) return;
+function setRegion(code, why, country) {
+  $('#regionNote').textContent = regionNote(code, why, country);
+  if (code === region) { if (country) setWords(regions[code], country); return; }
   region = code;
   const r = regions[code];
   $('#regions').querySelector(`[value=${code}]`).checked = true;
-  $('#regionTitle').textContent = named[code];
-  $('#regionNote').textContent = why === 'guess' && code !== 'XX'
-    ? `It looks like you’re in ${named[code]}. Not right? Pick another country.`
-    : code === 'XX' ? 'If your country isn’t listed, these are the prices for you.' : 'You can switch country at any time.';
-  document.querySelectorAll('[data-wage]').forEach((e) => { e.textContent = r.wage; });
+  $('#regionTitle').textContent = r.title;
   document.querySelectorAll('[data-from]').forEach((e) => { e.textContent = r.from; });
-  document.querySelectorAll('[data-region]').forEach((e) => { e.textContent = named[code === 'XX' ? 'US' : code]; });
+  setWords(r, country);
   const plans = $('#plans'); plans.dataset.n = r.plans.length;
   plans.replaceChildren(...r.plans.map((p) => {
     const el = document.createElement('div'); el.className = 'plan';
@@ -194,22 +218,23 @@ Object.entries(regions).forEach(([code, r]) => {
 });
 $('#regions').addEventListener('change', (e) => { store.set('region', e.target.value); setRegion(e.target.value, 'choice'); });
 
-const pick = (c) => (c === 'UK' ? 'GB' : regions[c] ? c : 'XX');
+const pick = (c) => (europe.includes(c) ? 'EU' : regions[c] ? c : 'XX');
 function byTimeZone() {
   const z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   if (/Kolkata|Calcutta/.test(z)) return 'IN';
   if (/^Australia\//.test(z)) return 'AU';
   if (/London|Belfast|Jersey|Guernsey|Isle_of_Man/.test(z)) return 'GB';
   if (/^(US\/|America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Anchorage|Boise|Indiana|Kentucky)|Pacific\/Honolulu)/.test(z)) return 'US';
+  if (/^(Europe\/(?!Moscow|Istanbul|Kiev|Kyiv|Minsk|Belgrade|Sarajevo|Skopje|Tirane|Podgorica|Chisinau|Tiraspol|Samara|Saratov|Volgograd|Kirov|Astrakhan|Ulyanovsk|Kaliningrad|Simferopol|Gibraltar)|Atlantic\/(Canary|Madeira|Azores|Reykjavik)|Arctic\/Longyearbyen|Asia\/(Nicosia|Famagusta))/.test(z)) return 'EU';
   return 'XX';
 }
-// A country picked by hand always wins. Otherwise: time zone straight away, then the server's answer.
+// A region picked by hand always wins. Otherwise: time zone straight away, then the server's answer.
 const saved = store.get('region');
 if (regions[saved]) setRegion(saved, 'choice');
 else {
   setRegion(byTimeZone(), 'guess');
   fetch('/api/region').then((r) => (r.ok ? r.json() : null)).then((r) => {
-    if (r && /^[A-Z]{2}$/.test(r.country) && !store.get('region')) setRegion(pick(r.country), 'guess');
+    if (r && /^[A-Z]{2}$/.test(r.country) && !store.get('region')) setRegion(pick(r.country), 'guess', r.country);
   }).catch(() => {});
 }
 
